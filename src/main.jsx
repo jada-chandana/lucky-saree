@@ -290,7 +290,7 @@ function App() {
     {/* RIGHT SIDE CONTENT */}
     <div className="closing-inner">
       <div className="eyebrow light">
-        <span></span> LAKKI SAREE IRONING & POLISHING
+        <span></span> Lucky SAREE IRONING & POLISHING
       </div>
 
       <p className="closing-greeting">
