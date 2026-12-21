@@ -22,14 +22,105 @@
 html {
   scroll-behavior: smooth;
 }
+/* =====================================
+   GLOBAL ANIMATIONS
+===================================== */
 
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes softZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
 body {
   margin: 0;
   background: var(--rani-pale);
   color: var(--rani-deep);
   font-family: 'DM Sans', sans-serif;
 }
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 95px;
+  height: 95px;
+  flex-shrink: 0;
+}
 
+.brand-logo img {
+  width: 200px;
+  height: 100px;
+  object-fit: contain;
+  margin-top: 50px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 60px;
+    height: 60px;
+  }
+}
 a {
   color: inherit;
   text-decoration: none;
@@ -222,6 +313,27 @@ h2 em {
   color: var(--orange-pale);
   transform: translateY(-2px);
 }
+.primary-btn,
+.header-cta,
+.light-btn {
+  transition: all 0.3s ease;
+}
+
+.primary-btn:hover,
+.header-cta:hover,
+.light-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #A80F4530;
+}
+
+.text-link span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.text-link:hover span {
+  transform: translateX(6px);
+}
 
 .text-link {
   font-size: 11px;
@@ -291,7 +403,31 @@ h2 em {
   height: 100%;
   object-fit: cover;
 }
+.hero-copy {
+  animation: slideLeft 1s ease both;
+}
 
+.hero-visual {
+  animation: slideRight 1s ease both;
+}
+
+.hero-image-wrap img,
+.hero-main-video {
+  transition: transform 0.7s ease;
+}
+
+.hero-image-wrap:hover img,
+.hero-image-wrap:hover .hero-main-video {
+  transform: scale(1.05);
+}
+
+.round-stamp {
+  animation: fadeIn 1.2s ease both, float 4s ease-in-out 1.2s infinite;
+}
+
+.hero-note {
+  animation: slideUp 1.2s ease both;
+}
 .round-stamp {
   position: absolute;
   left: -43px;
@@ -420,6 +556,27 @@ h2 em {
   line-height: 1.9;
   margin: 0 0 5px;
 }
+.contact-card {
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px #A80F4520;
+}
+
+.contact-icon {
+  transition: transform 0.4s ease;
+}
+
+.contact-line:hover .contact-icon {
+  transform: rotate(12deg) scale(1.1);
+}
+
+.footer {
+  animation: fadeIn 1s ease both;
+}
 
 /* SERVICES */
 
@@ -430,10 +587,10 @@ h2 em {
 }
 
 .service-card {
-  padding: 25px 22px 24px;
+  padding: 15px 22px 24px;
   border: 2px solid var(--rani-light);
   background: var(--orange-pale);
-  min-height: 230px;
+  min-height: 200px;
   transition: .25s;
 }
 
@@ -487,6 +644,47 @@ h2 em {
   margin-top: 8px;
 }
 
+.service-card {
+  animation: slideUp 0.8s ease both;
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+}
+
+.service-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.service-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.service-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.service-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+}
+
+.service-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+  margin: 0;
+  border-radius: 15px;
+  transition: transform 0.6s ease;
+}
+.service-card:hover .service-video {
+  transform: scale(1.06);
+}
 /* ABOUT */
 
 .about {
@@ -593,6 +791,25 @@ h2 em {
   top: 18px;
   color: #FF790022;
   font-size: 190px;
+}
+.closing-video-wrap {
+  animation: slideLeft 1s ease both;
+}
+
+.closing-video-wrap video {
+  transition: transform 0.7s ease;
+}
+
+.closing-video-wrap:hover video {
+  transform: scale(1.04);
+}
+
+.closing-inner {
+  animation: slideRight 1s ease both;
+}
+
+.closing-flower {
+  animation: float 5s ease-in-out infinite;
 }
 
 /* CONTACT */
@@ -848,17 +1065,21 @@ h2 em {
 .service-video-wrap {
   width: 100%;
   height: 220px;
+  padding: 0;
   overflow: hidden;
-  border-radius: 14px;
-  margin-bottom: 20px;
-  background: #FFE0C2;
+  border-radius: 15px;
 }
 
 .service-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   display: block;
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+  margin: 0;
+  border-radius: 15px;
+  transition: transform 0.6s ease;
 }
 
 @media (max-width: 600px) {
@@ -1288,5 +1509,90 @@ h2 em {
 
   .closing h2 {
     font-size: 27px;
+  }
+}
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animate-on-scroll.show-animation {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* FULL WIDTH SERVICE VIDEOS */
+
+.service-card {
+  padding: 0 0 24px;
+  overflow: hidden;
+}
+
+.service-video-wrap {
+  width: 100%;
+  height: 250px;
+  padding: 0;
+  margin: 0 0 20px;
+  overflow: hidden;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.service-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding: 0;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+/* Keep text content spacing */
+.service-top,
+.service-card h3,
+.service-card p,
+.service-card > a {
+  margin-left: 22px;
+  margin-right: 22px;
+}
+
+.service-card > a {
+  margin-top: auto;
+}
+
+@media (max-width: 600px) {
+  .service-video-wrap {
+    height: 230px;
+  }
+}
+.service-card {
+  min-height: 380px; /* height reduce */
+  padding-bottom: 18px;
+}
+
+.service-video-wrap {
+  height: 190px; /* video height reduce */
+}
+@media (max-width: 600px) {
+  .service-card {
+    min-height: 340px;
+  }
+
+  .service-video-wrap {
+    height: 170px;
   }
 }

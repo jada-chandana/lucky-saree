@@ -1,6 +1,7 @@
 
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { useEffect } from "react";
 import {
   Phone,
   MapPin,
@@ -13,43 +14,68 @@ import {
 } from "lucide-react";
 import "./styles.css";
 import ironingVideo from "./videos/saree-ironing.mp4";
-import polishingVideo from "./videos/saree-polishing.mp4";
-import rollingVideo from "./videos/saree-rolling.mp4";
+import polishingVideo from "./videos/saree_rolling.mp4";
+import rollingVideo from "./videos/saree-polishing.mp4";
 import introVideo from "./videos/intro.mp4";
 import saree from "/src/image .png"
 import saree_1 from "/src/image_1.png"
+import logo from "/src/logo.png"
+import stain_removal from "./videos/stain-removal.mp4"
 const services = [
   {
    
-    number: "01",
+   
     title: "Saree Ironing",
     text: "Careful, crease-free finishing that keeps every fold looking graceful.",
     video: ironingVideo
   },
   {
  
-    number: "02",
+ 
     title: "Saree Polishing",
     text: "A refined finish to bring out the beauty and elegance of your sarees.",
     video:  polishingVideo
   },
   {
-    
-    number: "03",
+     
     title: "Saree Rolling",
     text: "Neat, convenient rolling to help store and organise your sarees beautifully.",
-    video: ironingVideo
+    video: rollingVideo
   },
   {
    
-    number: "04",
+   
     title: "Stain Removal",
     text: "Attentive stain treatment with care suited to the fabric and stain.",
-    video: rollingVideo
+    video: stain_removal
   }
 ];
 
 function App() {
+  useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show-animation");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  const elements = document.querySelectorAll(
+    ".trust-row, .section-heading, .service-card, .about, .contact"
+  );
+
+  elements.forEach((element) => {
+    element.classList.add("animate-on-scroll");
+    observer.observe(element);
+  });
+
+  return () => observer.disconnect();
+}, []);
   return (
     <div className="site-shell">
       <div className="top-strip">
@@ -59,11 +85,10 @@ function App() {
 
       <header className="header">
         <a className="brand" href="#home" aria-label="Lucky Saree Care home">
-          <span className="brand-mark">L</span>
-          <span>
-            <strong>Lucky</strong>
-            <small>SAREE CARE</small>
-          </span>
+        
+          <a href="/" className="brand-logo">
+  <img src={logo} alt="Lucky Saree Care Logo" />
+</a>
         </a>
 
         <nav>
@@ -182,8 +207,8 @@ function App() {
           </div>
 
         <div className="service-grid">
-  {services.map(({ video, number, title, text }) => (
-    <article className="service-card" key={number}>
+  {services.map(({ video, title, text }) => (
+    <article className="service-card" >
 
       <div className="service-video-wrap">
         <video
@@ -198,16 +223,14 @@ function App() {
         </video>
       </div>
 
-      <div className="service-top">
-        <span>{number}</span>
-      </div>
+      
 
       <h3>{title}</h3>
       <p>{text}</p>
 
-      <a href="#contact">
+      {/* <a href="#contact">
         Enquire <ArrowUpRight size={15} />
-      </a>
+      </a> */}
 
     </article>
   ))}
@@ -353,11 +376,10 @@ function App() {
 
       <footer className="footer">
         <a className="brand footer-brand" href="#home">
-          <span className="brand-mark">L</span>
-          <span>
-            <strong>Lucky</strong>
-            <small>SAREE CARE</small>
-          </span>
+        
+            <a href="/" className="brand-logo">
+  <img src={logo} alt="Lucky Saree Care Logo" />
+</a>
         </a>
 
         <span>Preserving the beauty of every saree.</span>
